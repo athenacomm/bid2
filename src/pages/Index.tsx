@@ -1,15 +1,16 @@
-
-import { useState } from 'react';
-import Header from '@/components/Header';
-import HeroSection from '@/components/HeroSection';
-import CategorySection from '@/components/CategorySection';
-import LiveSearch from '@/components/LiveSearch';
-import Footer from '@/components/Footer';
-import SEO from '@/components/SEO';
-import { useSEO, defaultSEOConfigs } from '@/hooks/useSEO';
+import { useState } from "react";
+import Header from "@/components/Header";
+import HeroSection from "@/components/HeroSection";
+import CategorySection from "@/components/CategorySection";
+import LiveSearch from "@/components/LiveSearch";
+import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
+import { useSEO, defaultSEOConfigs } from "@/hooks/useSEO";
 
 const Index = () => {
-  const [selectedCategory, setSelectedCategory] = useState<string | undefined>();
+  const [selectedCategory, setSelectedCategory] = useState<
+    string | undefined
+  >();
   const seoConfig = useSEO(defaultSEOConfigs.home);
 
   const handleCategorySelect = (category: string) => {
@@ -25,11 +26,11 @@ const Index = () => {
       <SEO {...seoConfig} />
       <Header />
       <HeroSection />
-      <CategorySection onCategorySelect={handleCategorySelect} />
-      <LiveSearch 
-        selectedCategory={selectedCategory} 
+      <LiveSearch
+        selectedCategory={selectedCategory}
         onCategoryChange={handleCategoryChange}
       />
+      <CategorySection onCategorySelect={handleCategorySelect} />
       <Footer />
     </div>
   );
