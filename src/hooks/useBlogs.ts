@@ -157,7 +157,7 @@ export const useBlogBySlug = (slug: string) => {
         const { data, error } = await supabase
           .from('blogs' as any)
           .select('*')
-          .eq('SEO:Slug', slug)
+          .eq('"SEO:Slug"', slug)
           .single();
         
         if (error) {
